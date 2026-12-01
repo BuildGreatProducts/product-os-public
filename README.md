@@ -33,10 +33,11 @@ ProductOS is also a plugin for **Claude Code**, **Codex**, and **Cursor** — on
 
 ### Claude Code
 
-From your app repo root:
+From your app repo root, with ProductOS inside it as `productos/`:
 
 ```
-claude plugin install ./productos
+claude plugin marketplace add ./productos
+claude plugin install productos@productos
 ```
 
 ### Codex
