@@ -34,7 +34,7 @@ curl -fsSL https://raw.githubusercontent.com/BuildGreatProducts/product-os/main/
 
 - **It reports 3.x** → stop here; don't clone or compare anything. Tell the member in two or three plain lines: ProductOS 3.0 is out — nine numbered steps, one document each, design on a canvas, a leaner build plan — and their 2.0 work comes with them. Offer to move them to it, and on a yes:
   1. Move `productos/` to a temporary folder outside the project (it's the system, not their work; their documents are all in `docs/`).
-  2. `git clone https://github.com/BuildGreatProducts/product-os productos` in the project folder. In Claude Code, re-install the plugin from it (`claude plugin install ./productos`); in Codex or Cursor, add it the way its `README.md` says.
+  2. `git clone https://github.com/BuildGreatProducts/product-os productos` in the project folder. In Claude Code, re-install the plugin from it: from the project folder, run `claude plugin marketplace add ./productos`, then `claude plugin install productos@productos`; in Codex or Cursor, add it the way its `README.md` says.
   3. Once the new copy is in place, delete the old one from the temporary folder.
   4. Ask the member to start a new session in the project folder and say **"continue"**: 3.0 sees their 2.0 documents and runs its `upgrade` skill, which archives the originals unchanged in `docs/archive/2.0/` and carries the work into the new documents. Nothing in `docs/` is touched until then.
 
@@ -178,7 +178,7 @@ Then delete the temporary folder: `rm -rf "$WORK"`.
 
 If the member installed ProductOS as a plugin, the tool keeps its own copy of the skills. Tell them the one step for their tool, then to restart it:
 
-- **Claude Code** — `claude plugin update productos@productos` (or re-run the `claude plugin install ./productos` they installed with).
+- **Claude Code** — `claude plugin update productos@productos` (or, if that says it isn't installed, `claude plugin marketplace add ./productos` from the project folder, then `claude plugin install productos@productos`).
 - **Codex** — re-run `codex plugin add productos@productos` from the app repo root.
 - **Cursor** — re-run `/add-plugin` on the `productos/` folder, or reload the window for a copy under `~/.cursor/plugins/local/`.
 
